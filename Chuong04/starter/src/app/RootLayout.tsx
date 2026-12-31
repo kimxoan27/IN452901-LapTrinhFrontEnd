@@ -1,4 +1,4 @@
-import { Link, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import logo from '../assets/logo.svg'
 import { ThemeToggle } from '../components/ThemeToggle'
 
@@ -11,10 +11,6 @@ const navItems = [
 
 const navLinkClass =
   'flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/12 sm:px-4 sm:text-base'
-
-// TODO(ch4-T3): đổi <Link> trong menu thành <NavLink> để link của trang hiện tại
-//  được tô nền accent (bg-accent text-navy) và có aria-current="page".
-//  Gợi ý: className của NavLink nhận hàm ({ isActive }) => '…'; "Trang chủ" cần prop end.
 
 export function RootLayout() {
   return (
@@ -39,9 +35,17 @@ export function RootLayout() {
               <ul className="flex flex-wrap gap-1">
                 {navItems.map((item) => (
                   <li key={item.to}>
-                    <Link to={item.to} className={navLinkClass}>
+                    <NavLink
+                      to={item.to}
+                      end={item.to === '/'}
+                      className={({ isActive }) =>
+                        isActive
+                          ? `${navLinkClass} bg-accent text-navy`
+                          : navLinkClass
+                      }
+                    >
                       {item.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
